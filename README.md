@@ -2,7 +2,9 @@
 
 一台電腦當賽道，最多六支手機當遙控器。在紙上畫一台車，拍照，就能開著它比賽。
 
-露營時沒人帶桌遊，所以做了這個。
+露營時沒人帶桌遊，所以做了這個。遊戲還在測試，遇到問題請開 [Issue](https://github.com/111588004/paper-race/issues)。
+
+[官網和教學影片](https://paper-rc-race.vercel.app)
 
 ## 需要什麼
 
@@ -63,3 +65,7 @@ npm start
 `npm test` 跑測試。`node test/bots.js 5` 加入 5 台假手機。規格和模組分工在 `DESIGN.md`。
 
 用 [Claude Code](https://claude.com/claude-code) 做的。
+
+## 授權
+
+[MIT](LICENSE)。可以自由使用、修改和再分享，請保留授權聲明。
