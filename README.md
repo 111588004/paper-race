@@ -1,10 +1,26 @@
-# 紙上賽車 RC Race
+<p align="center">
+  <img src="public/shared/cover.webp" alt="紙上賽車的 3D 主視覺：手繪紙車在玩具賽道上比賽" width="100%">
+</p>
 
-一台電腦當賽道，最多六支手機當遙控器。在紙上畫一台車，拍照，就能開著它比賽。
+<h1 align="center">紙上賽車 RC Race</h1>
+
+<p align="center">在紙上畫一台車，拍照，就能開著它比賽。<br>一台電腦當賽道，最多六支手機當遙控器。</p>
+
+<p align="center">
+  <a href="https://github.com/111588004/paper-race/archive/refs/heads/main.zip"><img alt="下載遊戲" src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%E9%81%8A%E6%88%B2-d11a1a?style=for-the-badge"></a>
+  <a href="https://youtu.be/Xu5-imazdc4"><img alt="看教學" src="https://img.shields.io/badge/%E7%9C%8B%E6%95%99%E5%AD%B8-1c62c4?style=for-the-badge&amp;logo=youtube&amp;logoColor=white"></a>
+  <a href="https://paper-rc-race.vercel.app"><img alt="官網" src="https://img.shields.io/badge/%E5%AE%98%E7%B6%B2-1c62c4?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <img alt="最多 6 人" src="https://img.shields.io/badge/%E7%8E%A9%E5%AE%B6-%E6%9C%80%E5%A4%9A%206%20%E4%BA%BA-1c62c4?style=flat">
+  <img alt="電腦：Mac，Windows 測試中" src="https://img.shields.io/badge/%E9%9B%BB%E8%85%A6-Mac%EF%BD%9CWindows%20%E6%B8%AC%E8%A9%A6%E4%B8%AD-1c62c4?style=flat">
+  <img alt="手機：iPhone、Android，免裝 App" src="https://img.shields.io/badge/%E6%89%8B%E6%A9%9F-iPhone%E3%80%81Android%EF%BC%8C%E5%85%8D%E8%A3%9D%20App-1c62c4?style=flat">
+  <a href="https://nodejs.org"><img alt="需要 Node.js 18 以上" src="https://img.shields.io/badge/Node.js-18%20%E4%BB%A5%E4%B8%8A-2f7d3b?style=flat"></a>
+  <a href="LICENSE"><img alt="MIT 授權" src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-2f7d3b?style=flat"></a>
+</p>
 
 露營時沒人帶桌遊，所以做了這個。遊戲還在測試，遇到問題請開 [Issue](https://github.com/111588004/paper-race/issues)。
-
-[官網和教學影片](https://paper-rc-race.vercel.app)
 
 ## 需要什麼
 
@@ -14,7 +30,7 @@
 
 ## 開始玩（Mac）
 
-1. 按這個頁面的 **Code → Download ZIP**，解壓縮。
+1. 按最上面的 **下載遊戲**，把 ZIP 解壓縮。
 2. 打開「終端機」，輸入 `cd `（後面有一個空格），把資料夾拖進視窗，按 Enter。
 3. 執行 `./start.command`。第一次會下載套件，需要網路。
 4. macOS 問是否允許 node 接受連入連線時，按「允許」。
