@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>紙上賽車</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/host/host.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head>
+<body data-screen="lobby">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="i-draw"><path class="f1" d="M10 78 84 90 78 30 16 18z"/><path d="M24 66c2-12 8-14 15-15 5-9 9-11 18-10 7 0 10 7 13 12 6 1 8 6 7 14z"/><circle class="f2" cx="36" cy="68" r="6"/><circle class="f2" cx="64" cy="70" r="6"/><path class="f3" d="m62 36 22-26 9 8-22 26-12 4z"/></g>
+  <g id="i-photo"><rect class="f1" x="26" y="6" width="48" height="88" rx="8"/><rect class="f4" x="32" y="16" width="36" height="58"/><path d="M37 54c1-7 5-8 8-9 3-5 11-5 13 1 4 1 6 4 5 9z"/><circle class="f2" cx="43" cy="55" r="3.5"/><circle class="f2" cx="58" cy="55" r="3.5"/><circle class="f3" cx="50" cy="84" r="5"/></g>
+  <g id="i-build"><path class="f3" d="M6 60c2-14 10-17 20-18 6-11 12-14 24-13 10 0 14 9 18 16 9 1 14 7 13 17z"/><circle class="f1" cx="26" cy="64" r="11"/><circle class="f1" cx="68" cy="88" r="9"/><path d="M68 73V63m-4 4 4-4 4 4"/><path class="f2" d="m70 6 22 8-8 12-20-8z"/><path d="m65 26-7 6"/></g>
+  <g id="i-drive"><rect class="f4" x="4" y="22" width="92" height="56" rx="10"/><circle class="f1" cx="29" cy="50" r="15"/><path d="M20 50h18m-14-5-5 5 5 5m10-10 5 5-5 5"/><path class="f3" d="M61 64V34h11v30z"/><circle class="f2" cx="84" cy="58" r="7"/></g>
+  <g id="i-star"><path class="f3" d="m50 8 12 27 30 3-22 20 6 30-26-15-26 15 6-30L8 38l30-3z"/></g>
+  <g id="i-tire"><circle class="f0" cx="50" cy="50" r="40"/><circle class="f1" cx="50" cy="50" r="20"/><path d="M50 37v26M37 50h26"/></g>
+  <g id="i-coin"><circle class="f3" cx="50" cy="50" r="38"/><path d="M50 26v48M36 38l28 24M64 38 36 62"/></g>
+  <g id="i-flag"><path d="M20 94V10"/><path class="f1" d="M20 12h64v40H20z"/><path class="f0" d="M20 12h16v13H20zM52 12h16v13H52zM36 25h16v14H36zM68 25h16v14H68zM20 39h16v13H20zM52 39h16v13H52z"/></g>
+  <g id="i-back"><path class="f2" d="M12 76h76v14H12z"/><path d="M76 60c4-36-38-46-52-18m-4-18 3 20 20-3"/></g>
+  <g id="i-gift"><path class="f1" d="M14 42h72v48H14z"/><path class="f2" d="M8 26h84v18H8zM42 44h16v46H42z"/><path d="M50 26c-22 0-26-20-12-20 9 0 12 20 12 20s3-20 12-20c14 0 10 20-12 20z"/></g>
+  <g id="i-dish"><circle class="f1" cx="50" cy="52" r="38"/><circle cx="50" cy="52" r="22"/><circle class="f4" cx="82" cy="18" r="9"/><circle class="f4" cx="62" cy="10" r="5"/></g>
+  <g id="i-banana"><path class="f3" d="M46 12h12c0 16 2 24 14 34 10 8 16 20 14 32-10-4-16-12-20-22 2 14-2 26-12 34-8-8-12-20-10-34-6 10-14 18-28 20 0-14 8-26 18-32 8-8 12-16 12-32z"/></g>
+  <g id="i-band"><ellipse cx="50" cy="50" rx="38" ry="22" transform="rotate(-24 50 50)" style="stroke:#8a2416;stroke-width:16"/><ellipse cx="50" cy="50" rx="38" ry="22" transform="rotate(-24 50 50)" style="stroke:#e8452c;stroke-width:9"/></g>
+  <g id="i-glue"><path class="f1" d="M34 40h32l6 12v38H28V52z"/><path class="f3" d="m42 40 5-28h6l5 28z"/><path class="f4" d="M28 60h44v18H28z"/></g>
+</defs></svg>
+
+<canvas id="stage"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<header id="hud" hidden>
+  <div class="lapbox"><div>第 <b id="lapNow">1</b><span>／<i id="lapAll">5</i> 圈</span></div><small id="raceNo"></small></div>
+  <ol id="board"></ol>
+  <div class="clock" id="clock"></div>
+</header>
+<ol id="feed" aria-live="polite"></ol>
+<p id="grid" hidden></p>
+<div id="banner" role="status" aria-live="assertive"></div>
+
+<main id="lobby">
+  <div class="top">
+    <h1 role="img" aria-label="紙上賽車"></h1>
+    <div class="tools">
+      <button class="btn" data-act="help"><kbd>H</kbd>說明</button>
+      <button class="btn" data-act="mute"><kbd>M</kbd><span data-mute>聲音 開</span></button>
+      <button class="btn" data-act="reset" id="resetBtn" title="所有人的升級和零件幣歸零">重置升級</button>
+    </div>
+  </div>
+  <section class="join">
+    <div class="qr" id="qrBox"><img id="qr" alt="加入遊戲的 QR code"><p id="url"></p><div id="urls"></div></div>
+    <ol class="steps">
+      <li><svg viewBox="0 0 100 100"><use href="#i-draw"/></svg><h2>畫車</h2><p>在白紙上畫車身、輪胎和零件</p></li>
+      <li><svg viewBox="0 0 100 100"><use href="#i-photo"/></svg><h2>拍照</h2><p>手機掃 QR code 拍下來，沒紙筆就在手機畫</p></li>
+      <li><svg viewBox="0 0 100 100"><use href="#i-build"/></svg><h2>組裝</h2><p>把剪下的零件裝到車身上</p></li>
+      <li><svg viewBox="0 0 100 100"><use href="#i-drive"/></svg><h2>開車</h2><p>手機當遙控器，看這個螢幕開</p></li>
+    </ol>
+  </section>
+  <ol id="seats"></ol>
+  <div class="go">
+    <div class="champ" id="champ" hidden>
+      <div class="races"><span id="champLbl">積分賽</span><div id="raceBtns" role="group" aria-label="場數"></div><button class="btn" id="newChamp">重新開始</button></div>
+      <div class="bet"><label><i id="stakeArt"></i><span>賭注</span><input id="stake" maxlength="24" autocomplete="off" spellcheck="false"></label><select id="stakePick" aria-label="常見聚會的賭注"></select></div>
+    </div>
+    <p id="why" role="status"></p><button class="btn big" id="startBtn"><span>開始比賽</span><kbd>Space</kbd></button>
+  </div>
+</main>
+
+<section id="results" hidden>
+  <div id="raceRes"><h2 class="ttl" id="resT">比賽結果</h2>
+    <div class="cols"><ol id="podium"></ol><ol id="table"></ol></div></div>
+  <div id="scoreBox" hidden></div>
+  <div class="row"><p class="shop"><svg viewBox="0 0 100 100"><use href="#i-coin"/></svg>用零件幣在手機上升級車子</p><button class="btn" data-act="help"><kbd>H</kbd>說明</button><button class="btn" data-act="lobby"><kbd>L</kbd>回到大廳</button><button class="btn big" id="againBtn"><span></span><kbd>Space</kbd></button></div>
+</section>
+
+<section id="rules" class="sheet" hidden role="dialog" aria-labelledby="rulesT">
+  <h2 id="rulesT">比賽規則</h2><ol id="rulesList"></ol>
+  <div class="row"><div class="bar"><i data-bar></i></div><button class="btn big" data-act="skip"><span>知道了，開始</span><kbd>Space</kbd></button></div>
+</section>
+<section id="last" class="sheet small" hidden role="dialog" aria-labelledby="lastT">
+  <h2 id="lastT">最後一場，積分加倍</h2><p id="lastStake"></p>
+  <div class="row"><div class="bar"><i data-bar></i></div><button class="btn big" data-act="skip"><span>開始</span><kbd>Space</kbd></button></div>
+</section>
+<section id="help" class="sheet" hidden role="dialog" aria-labelledby="helpT">
+  <div class="hd"><h2 id="helpT">說明</h2><button class="btn" data-act="help"><kbd>H</kbd>關閉</button></div>
+  <div id="helpBody"></div>
+</section>
+<section id="pause" class="sheet small" hidden role="dialog" aria-labelledby="pauseT">
+  <h2 id="pauseT">暫停</h2><p>結束比賽的話，這一場不計分。</p>
+  <div class="row"><button class="btn" data-act="quit">結束比賽</button><button class="btn" data-act="mute"><kbd>M</kbd><span data-mute>聲音 開</span></button><button class="btn" data-act="help"><kbd>H</kbd>說明</button><button class="btn big" data-act="resume"><span>繼續</span><kbd>Esc</kbd></button></div>
+</section>
+
+<div id="net" hidden role="alert"></div>
+<script type="module" src="/host/main.js"></script>
+</body>
+</html>

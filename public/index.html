@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#c98d52">
+<title>紙上賽車｜遙控器</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/pad/pad.css">
+<!-- The garage loads with the page, not on the first tap: over a phone link that tap showed an empty screen. -->
+<link rel="stylesheet" href="/garage/garage.css" data-garage>
+<link rel="modulepreload" href="/garage/garage.js">
+<link rel="modulepreload" href="/garage/segment.js">
+<link rel="modulepreload" href="/garage/logic.js">
+<link rel="modulepreload" href="/garage/stock.js">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-camera" viewBox="0 0 32 32"><path d="M4 10h6l2-4h8l2 4h6v16H4z"/><circle cx="16" cy="17.5" r="5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 32 32"><path d="M5 27l2-8L21 5l6 6-14 14zM18 8l6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32"><path d="M5 17c3 2 5 5 7 9C15 17 20 10 28 5"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 32 32"><path d="M27 15A11 11 0 1 0 23 25M27 6v9h-9"/></symbol>
+  <symbol id="i-full" viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 32 32"><path d="M20 5L8 16l12 11z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 32 32"><path d="M12 5l12 11-12 11z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 32 32"><path d="M5 20L16 8l11 12z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 32 32"><path d="M5 12l11 12 11-12z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 32 32"><path d="M19 3L6 18h8l-3 11 15-17h-9z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 3l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z"/></symbol>
+  <symbol id="i-build" viewBox="0 0 32 32"><path d="M4 9h8c-2-6 8-6 6 0h8v8c6-2 6 8 0 6v5H4z"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M4 14h9M19 14h9M16 19v9"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 32 32"><path d="M6 29V4c7-3 12 4 20 0v14c-8 4-13-3-20 0"/></symbol>
+  <symbol id="i-road" viewBox="0 0 32 32"><path d="M11 4L3 28M21 4l8 24M16 5v4M16 14v5M16 24v4"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 32 32"><path d="M4 11h24v6H4zM6 17h20v11H6zM16 11v17M16 11c-9 0-9-8-4-7 3 1 4 7 4 7s1-6 4-7c5-1 5 7-4 7"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 32 32"><path d="M3 5h26v17H3zM11 28h10M16 22v6"/></symbol>
+  <symbol id="i-tyre" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 32 32"><path d="M6 24a12 12 0 1 1 20 0M16 18l6-7"/></symbol>
+  <symbol id="i-motor" viewBox="0 0 32 32"><path d="M5 9h17v14H5zM22 13h6v6h-6M10 9v14M15 9v14"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 32 32"><path d="M8 7h16v21H8zM13 3h6v4h-6zM17 12l-4 6h6l-4 6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 32 32"><path d="M16 3l11 6v14l-11 6L5 23V9z"/><circle cx="16" cy="16" r="4" fill="#fffaf0"/></symbol>
+</defs></svg>
+
+<div id="app" data-screen="join">
+
+  <section class="screen scroll" id="s-join">
+    <form class="card join" id="joinForm" autocomplete="off">
+      <span class="tape" aria-hidden="true"></span>
+      <h1><img src="/shared/cover-s.webp" alt="紙上賽車" width="960" height="550"></h1>
+      <label for="nameIn">你的名字</label>
+      <input id="nameIn" type="text" maxlength="10" placeholder="寫在這裡" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="btn primary" id="joinBtn" type="submit">拿遙控器</button>
+      <p class="hint" id="joinHint" role="status"></p>
+    </form>
+  </section>
+
+  <section class="screen scroll" id="s-lobby">
+    <div class="lobby">
+      <header class="me">
+        <span class="badge" id="myBadge"></span>
+        <button class="nameBtn" id="nameBtn" type="button" aria-label="改名字"><b id="myName"></b><svg class="ic"><use href="#i-pen"/></svg></button>
+        <button class="sq" id="helpBtn" type="button">說明</button>
+        <button class="sq" id="fullBtn" type="button" aria-label="全螢幕" hidden><svg class="ic"><use href="#i-full"/></svg></button>
+      </header>
+      <p class="notice" id="lobbyNotice" role="status" hidden></p>
+      <div class="champ" id="lobbyChamp" hidden><b id="champRace"></b><span id="champStake"></span></div>
+      <div class="card carCard">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="car" id="myCar"></div>
+        <p class="carState" id="carState" role="status"></p>
+        <button class="btn" id="garageBtn" type="button"><svg class="ic"><use id="garageIcon" href="#i-camera"/></svg><span id="garageTxt">拍照做車</span></button>
+        <button class="btn" id="shopBtn" type="button">升級<span class="coins"><svg class="ic coin"><use href="#i-coin"/></svg><b data-coins></b></span></button>
+      </div>
+      <ul class="who" id="who" aria-label="玩家"></ul>
+      <button class="btn primary ready" id="readyBtn" type="button" aria-pressed="false"><svg class="ic"><use href="#i-check"/></svg><span id="readyTxt">準備好了</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-drive" aria-label="遙控器">
+    <div class="surface" id="surface">
+      <div class="shell" id="shell">
+        <div class="plastic" aria-hidden="true"><i class="screw a"></i><i class="screw b"></i><i class="screw c"></i><i class="screw d"></i></div>
+        <div class="hud" id="hud">
+          <div class="hudPlace"><span>第</span><b id="hudPlace"></b><span>名</span></div>
+          <div class="hudLap"><span id="hudLap"></span><i class="laps" id="hudLaps"></i></div>
+          <div class="hudTyre" id="hudTyre"><span id="hudTyreIc"></span><b id="hudTyreTxt"></b><i class="tread" aria-hidden="true"><i id="hudTread"></i></i></div>
+        </div>
+        <div class="lesson" id="lesson">
+          <p id="lessonText" role="status"></p>
+          <button class="sq" id="lessonBtn" type="button">跳過</button>
+          <ul id="lessonList"></ul>
+        </div>
+        <div class="itemSlot" id="itemSlot" hidden></div>
+        <div class="who1"><span class="badge" id="driveBadge"></span><b id="driveName"></b></div>
+        <div class="well steer" id="steerWell" aria-label="方向">
+          <svg class="ic fill"><use href="#i-left"/></svg><span class="slot"></span><svg class="ic fill"><use href="#i-right"/></svg>
+          <span class="knob" id="steerKnob"></span>
+        </div>
+        <div class="well gas" id="gasWell" aria-label="油門">
+          <span class="gl up"><svg class="ic fill"><use href="#i-up"/></svg>油門</span><span class="slot"></span><span class="gl down">倒車<svg class="ic fill"><use href="#i-down"/></svg></span>
+          <span class="knob" id="gasKnob"></span>
+        </div>
+        <div class="boost" id="boost" aria-label="加速">
+          <svg viewBox="0 0 120 120" class="ring" id="ring"></svg>
+          <span class="cap"><svg class="ic fill"><use href="#i-bolt"/></svg><b id="boostTxt">加速</b></span>
+        </div>
+        <button class="sq turn" id="turnBtn" type="button" aria-label="把遙控器轉成橫的"><svg class="ic"><use href="#i-turn"/></svg><span id="turnTxt">橫著拿</span></button>
+        <div class="fxLayer" id="fxLayer" aria-hidden="true"></div>
+        <div class="banner" id="banner" role="status"></div>
+      </div>
+      <div class="pit" id="pit" hidden></div>
+      <div class="cover" id="cover" hidden><div class="card" id="coverCard"><div id="coverNum"></div><div><h2 id="coverTitle" role="status"></h2><p id="coverText"></p><p id="coverMore"></p></div></div></div>
+    </div>
+  </section>
+
+  <section class="screen scroll" id="s-results">
+    <div class="card results">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="resPlace"><span id="resPre">第</span><b id="resNum"></b><span id="resPost">名</span></div>
+      <p id="resLine"></p>
+      <div class="two"><button class="btn" id="resGarage" type="button"><svg class="ic"><use id="resGarageIcon" href="#i-pen"/></svg><span id="resGarageTxt">改車</span></button>
+      <button class="btn" id="resShop" type="button">升級<span class="coins"><svg class="ic coin"><use href="#i-coin"/></svg><b data-coins></b></span></button></div>
+      <div class="resSide"><div id="resChamp" hidden></div><ol id="resList"></ol></div>
+      <p class="hint">等大螢幕開下一場</p>
+      <button class="sq resHelp" id="resHelp" type="button">說明</button>
+    </div>
+  </section>
+
+  <section class="screen scroll" id="s-guide">
+    <div class="card guide">
+      <span class="tape" aria-hidden="true"></span>
+      <h2>玩法說明</h2>
+      <ol class="steps">
+        <li><svg class="ic"><use href="#i-pen"/></svg>畫車</li><li><svg class="ic"><use href="#i-camera"/></svg>拍照</li>
+        <li><svg class="ic"><use href="#i-build"/></svg>組裝</li><li><svg class="ic"><use href="#i-wheel"/></svg>開車</li>
+      </ol>
+      <ul class="rules">
+        <li><svg class="ic"><use href="#i-screen"/></svg><span>車子在大螢幕上跑，<b>開車時看 Mac</b></span></li>
+        <li><svg class="ic"><use href="#i-flag"/></svg><span>跑完 <b id="guideLaps"></b>，先到終點就贏</span></li>
+        <li><svg class="ic fill"><use href="#i-star"/></svg><span><b>星星</b>會補電，也能換升級。有電才能<b>加速</b></span></li>
+        <li><svg class="ic"><use href="#i-gift"/></svg><span>禮物盒裡有<b>道具</b>，拿來對付別人</span></li>
+        <li><svg class="ic"><use href="#i-tyre"/></svg><span>輪胎磨光會變慢，開進<b>換胎區</b>換新的</span></li>
+        <li><svg class="ic"><use href="#i-road"/></svg><span>跑出賽道會變慢，卡住會自動放回去</span></li>
+      </ul>
+      <button class="btn primary" id="guideTry" type="button">練習遙控器</button>
+      <button class="btn" id="guideSkip" type="button">跳過</button>
+    </div>
+  </section>
+
+  <section class="screen scroll" id="s-shop">
+    <div class="card shop">
+      <header><h2>升級</h2><span class="coins"><svg class="ic coin"><use href="#i-coin"/></svg><b data-coins></b><span>零件幣</span></span><button class="sq" id="shopClose" type="button">好了</button></header>
+      <p class="hint" id="shopNote" role="status"></p>
+      <ul id="shopList"></ul>
+      <div class="start"><h3>起跑用的輪胎</h3><div class="tyres" id="shopTyres" role="radiogroup" aria-label="起跑用的輪胎"></div></div>
+    </div>
+  </section>
+
+  <section class="screen scroll" id="s-notice">
+    <div class="card join">
+      <span class="tape" aria-hidden="true"></span>
+      <h2 id="noTitle"></h2><p id="noText"></p>
+      <button class="btn primary" id="noBtn" type="button"></button>
+    </div>
+  </section>
+
+  <div id="garage" hidden></div>
+  <div class="ask" id="ask" hidden><div class="card"><h2>比賽開始了</h2><p>車子的進度會留著，跑完再回來改。</p><button class="btn primary" id="askGo" type="button">去開車</button><button class="btn" id="askStay" type="button">繼續做車</button></div></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+<noscript>請打開瀏覽器的 JavaScript，遙控器才能動。</noscript>
+<script type="module" src="/pad/pad.js"></script>
+</body>
+</html>

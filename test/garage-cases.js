@@ -1,0 +1,25 @@
+import { sheet } from './garage-synth.js';
+// [drawing, photo conditions]
+export const CASES = {
+  'marker, wood table, rotated': [sheet(), { angle: 7 }],
+  'portrait photo, 80 degrees': [sheet(), { W: 900, H: 1200, angle: 80, zoom: 1.12 }],
+  'keystone and strong falloff': [sheet(), { angle: -6, persp: 0.13, light: 0.65, zoom: 0.8 }],
+  'black outline only': [sheet({ fill: null }), { angle: 4 }],
+  'outline with a 2 mm gap': [sheet({ fill: null, gap: 2 }), { angle: 4 }],
+  'outline with a 7 mm gap': [sheet({ fill: null, gap: 7 }), { angle: 3 }],
+  'thin pen, warm lamp': [sheet({ fill: null }), { pen: 'pen', colour: '#1c2f86', angle: -9, warm: 1, light: 0.5 }],
+  'pencil': [sheet({ fill: null }), { pen: 'pencil', colour: '#4a4a4a', angle: 5, light: 0.4 }],
+  'pencil, shaded, dim and noisy': [sheet({ fill: '#7a7a7a' }), { pen: 'pencil', colour: '#4a4a4a', angle: 5, light: 0.4, exposure: 0.55, noise: 8 }],
+  'soft phone shadow': [sheet(), { angle: 5, shadow: 0.35 }],
+  'harder shadow across outline drawing': [sheet({ fill: null }), { angle: 5, shadow: 0.4, soft: 9 }],
+  'paper fills the frame': [sheet(), { zoom: 1.12, angle: 2 }],
+  'white table': [sheet(), { table: 'white', angle: 8 }],
+  'dark table': [sheet({ fill: null }), { table: 'dark', angle: -12, zoom: 0.72 }],
+  'grey table': [sheet(), { table: 'grey', angle: 6 }],
+  'ruled paper, marker': [sheet({ fill: null }), { ruled: true, angle: 3 }],
+  'ruled paper, pen, tilted': [sheet({ fill: null }), { ruled: true, pen: 'pen', angle: -8, persp: 0.06 }],
+  'pale yellow colouring': [sheet({ fill: '#ffe94d' }), { angle: 6, warm: 0.9 }],
+  'heavy noise and JPEG 40': [sheet(), { angle: 5, noise: 12, jpeg: 40 }],
+  'wheels drawn on the car': [sheet({ attached: true, fill: '#1fa971' }), { angle: 4 }],
+  'grid paper, marker': [sheet({ fill: null }), { ruled: "grid", angle: 4 }],
+};

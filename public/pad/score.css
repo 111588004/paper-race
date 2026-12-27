@@ -1,0 +1,24 @@
+/* Championship block on the phone. Sits inside the pad's paper card and fills the width it is given. */
+.ps { --ink: #2e2622; --mute: #6b5b50; box-sizing: border-box; display: grid; gap: 7px; min-width: 0; padding: 12px 12px 13px; text-align: center; color: var(--ink); background: #f3e7d1; border-radius: 6px 10px 5px 8px; border-left: 7px solid var(--pc); font-size: 16px; line-height: 1.35; font-weight: 700; }
+.ps[hidden] { display: none; }
+.ps p { margin: 0; overflow-wrap: anywhere; }
+.ps b, .ps strong { font-weight: 900; }
+.ps-line { color: var(--mute); font-size: 15px; }
+.ps-line b { color: var(--ink); }
+.ps-main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 16px; font-size: 19px; white-space: nowrap; }
+.ps-main b { font-size: 46px; line-height: 1.05; -webkit-text-stroke: .025em currentColor; font-variant-numeric: tabular-nums; }
+.ps-main .ps-pts b { font-size: 34px; }
+.ps-gain { color: #17683f; font-size: 22px; font-weight: 900; }
+.ps-gap { font-size: 17px; }
+.ps-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.ps-tags span { padding: 1px 9px; background: #fffaf0; border-radius: 4px 7px 3px 6px; font-size: 14px; }
+.ps-double { display: inline-block; padding: 1px 10px; background: #ffd24a; border: 2px solid var(--ink); border-radius: 12px 8px 13px 7px / 8px 13px 9px 12px; }
+.ps-end, .ps-cover { display: grid; justify-items: center; gap: 4px; overflow-wrap: anywhere; }
+.ps-end { padding-top: 10px; border-top: 2px dashed #cdb890; }
+.ps-end b, .ps-cover b { font-size: 25px; line-height: 1.25; }
+.ps-plates { width: 170px; max-width: 60%; height: auto; margin-bottom: 4px; filter: drop-shadow(0 2px 2px rgba(70, 36, 10, .35)); animation: ps-bob 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.ps-crown { width: 66px; height: auto; }
+@keyframes ps-bob { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.ps-peek { min-height: 48px; margin-top: 6px; padding: 4px 20px; font: inherit; font-size: 17px; font-weight: 900; color: inherit; background: #fffaf0; border: 2.5px solid var(--ink); border-radius: 22px 14px 24px 12px / 13px 23px 14px 22px; }
+@media (prefers-reduced-motion: reduce) { .ps-plates { animation: none; } }
+.ps-token { width: 104px; }
