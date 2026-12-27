@@ -13,14 +13,28 @@
 </p>
 
 <p align="center">
-  <img alt="最多 6 人" src="https://img.shields.io/badge/%E7%8E%A9%E5%AE%B6-%E6%9C%80%E5%A4%9A%206%20%E4%BA%BA-1c62c4?style=flat">
-  <img alt="電腦：Mac，Windows 測試中" src="https://img.shields.io/badge/%E9%9B%BB%E8%85%A6-Mac%EF%BD%9CWindows%20%E6%B8%AC%E8%A9%A6%E4%B8%AD-1c62c4?style=flat">
-  <img alt="手機：iPhone、Android，免裝 App" src="https://img.shields.io/badge/%E6%89%8B%E6%A9%9F-iPhone%E3%80%81Android%EF%BC%8C%E5%85%8D%E8%A3%9D%20App-1c62c4?style=flat">
-  <a href="https://nodejs.org"><img alt="需要 Node.js 18 以上" src="https://img.shields.io/badge/Node.js-18%20%E4%BB%A5%E4%B8%8A-2f7d3b?style=flat"></a>
-  <a href="LICENSE"><img alt="MIT 授權" src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-2f7d3b?style=flat"></a>
+  <img alt="最多 6 人" src="https://img.shields.io/badge/%E7%8E%A9%E5%AE%B6-%E6%9C%80%E5%A4%9A%206%20%E4%BA%BA-1c62c4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPGNpcmNsZSBjeD0iOCIgY3k9IjciIHI9IjQiLz48cGF0aCBkPSJNMCAyMWE4IDggMCAwIDEgMTYgMHoiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjgiIHI9IjMiLz48cGF0aCBkPSJNMTcgMTNhNyA3IDAgMCAxIDcgOGgtNWExMCAxMCAwIDAgMC0zLTh6Ii8%2BPC9zdmc%2B">
+  <img alt="電腦：Mac，Windows 測試中" src="https://img.shields.io/badge/%E9%9B%BB%E8%85%A6-Mac%EF%BD%9CWindows%20%E6%B8%AC%E8%A9%A6%E4%B8%AD-1c62c4?style=for-the-badge&amp;logo=apple&amp;logoColor=white">
+  <img alt="手機：iPhone、Android，免裝 App" src="https://img.shields.io/badge/%E6%89%8B%E6%A9%9F-iPhone%EF%BD%9CAndroid%20%E5%85%8D%E8%A3%9D%20App-1c62c4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNyAxaDEwYTIgMiAwIDAgMSAyIDJ2MThhMiAyIDAgMCAxLTIgMkg3YTIgMiAwIDAgMS0yLTJWM2EyIDIgMCAwIDEgMi0yem0wIDN2MTRoMTBWNHptNCAxNXYyaDJ2LTJ6Ii8%2BPC9zdmc%2B">
+  <a href="https://nodejs.org"><img alt="需要 Node.js 18 以上" src="https://img.shields.io/badge/Node.js-18%20%E4%BB%A5%E4%B8%8A-2f7d3b?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT 授權" src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-2f7d3b?style=for-the-badge&amp;logo=opensourceinitiative&amp;logoColor=white"></a>
+  <a href="https://claude.com/claude-code"><img alt="跟 Claude 一起做的" src="https://img.shields.io/badge/%E4%B8%80%E8%B5%B7%E5%81%9A%E7%9A%84-Claude-b8532f?style=for-the-badge&amp;logo=claude&amp;logoColor=white"></a>
 </p>
 
 露營時沒人帶桌遊，所以做了這個。遊戲還在測試，遇到問題請開 [Issue](https://github.com/111588004/paper-race/issues)。
+
+## 遊戲畫面
+
+<table>
+  <tr>
+    <td width="50%" align="center"><b>畫一台車，紙上或手機上都行</b><br><br><img src="docs/draw.jpg" alt="在手機上畫出一台紅色的車" width="100%"></td>
+    <td width="50%" align="center"><b>手機就是遙控器</b><br><br><img src="docs/remote.jpg" alt="手機變成紅色遙控器，左手轉彎，右手油門和加速" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>六台車，擠同一個螢幕</b><br><br><img src="docs/race.jpg" alt="六台手繪紙車在玩具賽道上比賽" width="100%"></td>
+    <td width="50%" align="center"><b>最後一名，明天早餐洗碗</b><br><br><img src="docs/finale.jpg" alt="頒獎台，最後一名明天早餐洗碗" width="100%"></td>
+  </tr>
+</table>
 
 ## 需要什麼
 
